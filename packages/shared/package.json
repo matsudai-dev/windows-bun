@@ -1,0 +1,18 @@
+{
+	"name": "@windows-bun/shared",
+	"type": "module",
+	"exports": {
+		"./validators/*": "./src/validators/*.ts"
+	},
+	"scripts": {
+		"biome": "biome check --write",
+		"tsc": "tsc --noEmit",
+		"test": "bun test",
+		"check": "bun biome && bun tsc && bun test"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.6",
+		"@types/bun": "^1.3.10",
+		"typescript": "^5.9.3"
+	}
+}

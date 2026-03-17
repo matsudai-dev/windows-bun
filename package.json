@@ -1,0 +1,21 @@
+{
+	"name": "windows-bun",
+	"private": true,
+	"packageManager": "bun@1.3.10",
+	"workspaces": ["packages/*"],
+	"scripts": {
+		"preshared": "bun scripts/check-bun-version.js",
+		"predb": "bun scripts/check-bun-version.js",
+		"preserver": "bun scripts/check-bun-version.js",
+		"preclient": "bun scripts/check-bun-version.js",
+		"shared": "bun --cwd=packages/shared --env-file=../../.env",
+		"db": "bun --cwd=packages/db --env-file=../../.env",
+		"server": "bun --cwd=packages/server --env-file=../../.env",
+		"client": "bun --cwd=packages/client --env-file=../../.env",
+		"check:all": "bun shared check && bun db check && bun server check && bun client check",
+		"update:all": "bun ./scripts/update-all-dependencies.js"
+	},
+	"engines": {
+		"bun": ">=1.3.10"
+	}
+}

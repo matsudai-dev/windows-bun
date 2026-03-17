@@ -1,0 +1,30 @@
+{
+	"name": "@windows-bun/db",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./schema/*": "./src/schema/*.ts"
+	},
+	"scripts": {
+		"biome": "biome check --write --unsafe",
+		"tsc": "tsc --noEmit",
+		"check": "bun biome && bun tsc",
+		"generate": "drizzle-kit generate --name=create_tables",
+		"migrate": "drizzle-kit migrate",
+		"seed": "bun src/scripts/seed.ts",
+		"setup": "bun generate && bun migrate && bun seed",
+		"studio": "drizzle-kit studio"
+	},
+	"dependencies": {
+		"@windows-bun/shared": "workspace:*",
+		"drizzle-orm": "^0.45.1",
+		"pg": "^8.20.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.6",
+		"@types/node": "^25.3.5",
+		"@types/pg": "^8.18.0",
+		"drizzle-kit": "^0.31.9",
+		"typescript": "^5.9.3"
+	}
+}
